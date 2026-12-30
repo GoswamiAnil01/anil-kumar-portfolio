@@ -1,26 +1,241 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0b0d10;
+  --foreground: #f4f4f5;
+  --card: #12161b;
+  --border: rgba(255, 255, 255, 0.1);
+  --secondary: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #a1a7b3;
+  --placeholder: #6b7280;
+  --accent-cyan: #22d3ee;
+  --accent-cyan-soft: rgba(34, 211, 238, 0.13);
+  --accent-amber: #eab354;
+  --accent-amber-soft: rgba(234, 179, 84, 0.13);
+  --cta-ink: #061419;
+  --elev-shadow: 0 28px 68px -24px rgba(0, 0, 0, 0.62);
+}
+
+html.light {
+  --background: #f7f8fa;
+  --foreground: #111827;
+  --card: #ffffff;
+  --border: rgba(17, 24, 39, 0.12);
+  --secondary: rgba(17, 24, 39, 0.05);
+  --muted-foreground: #525d6f;
+  --placeholder: #8a94a6;
+  --accent-cyan: #0e7490;
+  --accent-cyan-soft: rgba(14, 116, 144, 0.11);
+  --accent-amber: #b4781f;
+  --accent-amber-soft: rgba(180, 120, 31, 0.11);
+  --cta-ink: #f8fafc;
+  --elev-shadow: 0 22px 54px -26px rgba(15, 23, 42, 0.2);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-secondary: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-placeholder: var(--placeholder);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.studio-wash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(54rem 34rem at 86% 6%, var(--accent-cyan-soft), transparent 64%),
+    radial-gradient(46rem 30rem at 8% 42%, var(--accent-amber-soft), transparent 66%),
+    radial-gradient(44rem 28rem at 78% 88%, var(--accent-cyan-soft), transparent 72%);
+  opacity: 0.78;
+}
+
+.glass-nav {
+  background: color-mix(in srgb, var(--card) 90%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid var(--border);
+}
+
+.surface-card {
+  background: color-mix(in srgb, var(--card) 84%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--elev-shadow);
+}
+
+.glass-sheen {
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--foreground) 5%, transparent) 0%, transparent 42%),
+    radial-gradient(28rem 22rem at 20% 16%, var(--accent-cyan-soft), transparent 68%);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.tilt-stage {
+  perspective: 1200px;
+}
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.tilt-card.is-tilting {
+  transition: transform 0.08s linear, border-color 0.2s ease;
+}
+
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    24rem circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    color-mix(in srgb, var(--accent-cyan) 16%, transparent),
+    transparent 56%
+  );
+  opacity: var(--glare-opacity, 0);
+  transition: opacity 0.25s ease;
+}
+
+.tilt-card:hover {
+  border-color: color-mix(in srgb, var(--accent-cyan) 44%, var(--border));
+}
+
+.tilt-z1 {
+  transform: translateZ(14px);
+}
+
+.tilt-z2 {
+  transform: translateZ(24px);
+}
+
+.interactive-canvas {
+  touch-action: none;
+  cursor: grab;
+  display: block;
+}
+
+.interactive-canvas:active {
+  cursor: grabbing;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.btn-primary-lux {
+  background: var(--foreground);
+  color: var(--background);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.btn-primary-lux:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -12px color-mix(in srgb, var(--foreground) 45%, transparent);
+}
+
+.btn-primary-lux:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-cyan-lux {
+  background: var(--accent-cyan);
+  color: var(--cta-ink);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.25s ease;
+}
+
+.btn-cyan-lux:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+  box-shadow: 0 14px 30px -12px color-mix(in srgb, var(--accent-cyan) 50%, transparent);
+}
+
+.btn-secondary-lux {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-secondary-lux:hover {
+  background: var(--secondary);
+  border-color: color-mix(in srgb, var(--foreground) 28%, var(--border));
+  transform: translateY(-1px);
+}
+
+.filter-chip {
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-chip[data-active="true"] {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground);
+}
+
+.modal-backdrop {
+  background: rgba(8, 12, 16, 0.64);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.timeline-rail {
+  position: relative;
+}
+
+.timeline-rail::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 10px;
+  bottom: 10px;
+  width: 1px;
+  background: var(--border);
+}
+
+.project-preview {
+  background: color-mix(in srgb, var(--background) 85%, var(--card));
+  border: 1px solid var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tilt-card {
+    transform: none !important;
+  }
 }
