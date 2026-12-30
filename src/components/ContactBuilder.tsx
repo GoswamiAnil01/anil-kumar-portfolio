@@ -116,7 +116,7 @@ export function ContactBuilder() {
 
             <div className="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-2">
               <div className="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-                <span>Ready-to-send Upwork message</span>
+                <span>Invite message preview</span>
                 <span
                   className="font-mono"
                   style={{ color: "var(--accent-cyan)" }}
@@ -156,7 +156,7 @@ export function ContactBuilder() {
                 rel="noopener noreferrer"
                 className="btn-primary-lux inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold no-underline"
               >
-                <span>Open {PROFILE.name}&apos;s Upwork Profile</span>
+                <span>Message me on Upwork</span>
                 <svg
                   className="h-4 w-4"
                   viewBox="0 0 24 24"

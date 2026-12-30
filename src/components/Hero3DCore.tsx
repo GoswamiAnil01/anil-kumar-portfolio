@@ -389,25 +389,25 @@ export function Hero3DCore() {
   return (
     <div className="surface-card relative rounded-3xl p-3 sm:p-4">
       <div className="glass-sheen absolute inset-0 rounded-3xl" aria-hidden="true" />
-      <div className="relative flex items-center justify-between gap-2 px-2 pb-2 text-xs text-[var(--muted-foreground)]">
-        <span className="font-medium uppercase tracking-widest text-[var(--foreground)]">
-          3D Architecture Core
+      <div className="relative flex items-center justify-between gap-2 px-2 pb-1 text-xs text-[var(--muted-foreground)]">
+        <span className="font-medium text-[var(--foreground)]">
+          Full-Stack System
         </span>
-        <span className="font-mono text-xs">Drag or swipe to orbit</span>
+        <span className="text-xs opacity-70">Drag to orbit</span>
       </div>
 
-      <div className="relative w-full aspect-square max-w-[440px] mx-auto">
+      <div className="relative w-full aspect-[4/3.5] sm:aspect-square max-w-[420px] mx-auto">
         <canvas
           ref={canvasRef}
           className="interactive-canvas h-full w-full rounded-2xl"
-          aria-label={`Interactive 3D visualization of ${PROFILE.name}'s full-stack architecture connecting Frontend, APIs, AI/ML, Databases, and Cloud DevOps`}
+          aria-label={`Interactive visualization of ${PROFILE.name}'s full-stack architecture connecting Frontend, APIs, AI/ML, Databases, and Cloud DevOps`}
         />
       </div>
 
-      <div className="relative mt-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-3">
+      <div className="relative mt-2 space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-3">
         <div className="min-w-0">
           <div className="text-xs uppercase tracking-widest text-[var(--muted-foreground)]">
-            Selected Layer
+            System Focus
           </div>
           <div className="truncate text-sm font-semibold text-[var(--foreground)]">
             {current.full}
@@ -416,7 +416,7 @@ export function Hero3DCore() {
             {current.desc}
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-1.5" aria-label="Select architecture layer">
+        <div className="flex flex-wrap items-center gap-1.5" aria-label="Select architecture layer">
           {ARCH_LAYERS.map((layer, idx) => (
             <button
               key={layer.id}
@@ -429,7 +429,7 @@ export function Hero3DCore() {
                 };
               }}
               aria-label={`Inspect ${layer.full}`}
-              className="rounded-lg border px-2 py-1 text-xs font-mono font-medium text-[var(--foreground)] transition-colors"
+              className="rounded-lg border px-2.5 py-1 text-xs font-medium text-[var(--foreground)] transition-colors"
               style={{
                 borderColor:
                   idx === activeIdx ? "var(--accent-cyan)" : "var(--border)",
@@ -437,7 +437,7 @@ export function Hero3DCore() {
                   idx === activeIdx ? "var(--accent-cyan-soft)" : "transparent",
               }}
             >
-              {idx + 1}
+              {layer.short}
             </button>
           ))}
         </div>

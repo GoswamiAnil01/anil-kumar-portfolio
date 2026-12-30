@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  PROFILE,
   SKILL_FILTERS,
   SKILLS,
   type SkillCategory,
@@ -234,13 +233,13 @@ export function SkillsSphere() {
               className="text-xs font-medium uppercase tracking-widest"
               style={{ color: "var(--accent-cyan)" }}
             >
-              Skills Matrix
+              Skills &amp; Tools
             </div>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Interactive 3D tech stack
+              Tech stack
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--muted-foreground)]">
-              Spin the sphere to explore {PROFILE.name}&apos;s full-stack, database, AI/ML, and DevOps stack — or filter by layer to spotlight matching technologies.
+              Explore my full-stack, database, AI/ML, and DevOps stack — filter by layer to spotlight matching technologies.
             </p>
           </div>
 
@@ -276,17 +275,17 @@ export function SkillsSphere() {
 
         <div className="lg:col-span-7">
           <div className="surface-card rounded-3xl p-4 sm:p-5">
-            <div className="flex items-center justify-between px-2 pb-2 text-xs text-[var(--muted-foreground)]">
+            <div className="flex items-center justify-between px-2 pb-1 text-xs text-[var(--muted-foreground)]">
               <span className="font-medium text-[var(--foreground)]">
-                3D Fibonacci Tech Constellation
+                Core Stack
               </span>
-              <span className="font-mono">Drag to rotate</span>
+              <span className="text-xs opacity-70">Drag to spin</span>
             </div>
-            <div className="relative w-full h-[330px] sm:h-[390px]">
+            <div className="relative w-full h-[320px] sm:h-[380px]">
               <canvas
                 ref={canvasRef}
                 className="interactive-canvas h-full w-full rounded-2xl"
-                aria-label="Interactive 3D spinning sphere displaying frontend, backend, database, AI/ML, and DevOps skills"
+                aria-label="Interactive visualization displaying frontend, backend, database, AI/ML, and DevOps skills"
               />
             </div>
           </div>

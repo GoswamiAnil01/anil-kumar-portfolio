@@ -3,6 +3,7 @@ export type SkillCategory = "frontend" | "backend" | "db" | "ai" | "devops";
 export interface ArchLayer {
   id: string;
   label: string;
+  short: string;
   full: string;
   desc: string;
   lat: number;
@@ -50,6 +51,7 @@ export const ARCH_LAYERS: ArchLayer[] = [
   {
     id: "frontend",
     label: "Next.js / React",
+    short: "UI",
     full: "Next.js & React Frontend",
     desc: "TypeScript, responsive UI/UX, dashboards, and high-performance SSR/SPA apps.",
     lat: 0.42,
@@ -59,6 +61,7 @@ export const ARCH_LAYERS: ArchLayer[] = [
   {
     id: "backend",
     label: "FastAPI / Django",
+    short: "API",
     full: "Python Backend & APIs",
     desc: "FastAPI, Django, Node.js, and structured REST / GraphQL API services.",
     lat: -0.18,
@@ -68,6 +71,7 @@ export const ARCH_LAYERS: ArchLayer[] = [
   {
     id: "ai",
     label: "AI / ML",
+    short: "AI",
     full: "Applied AI & ML Integration",
     desc: "TensorFlow, PyTorch, Hugging Face models, and OpenAI API workflows.",
     lat: 0.56,
@@ -77,6 +81,7 @@ export const ARCH_LAYERS: ArchLayer[] = [
   {
     id: "db",
     label: "Databases",
+    short: "Data",
     full: "Relational & NoSQL Data",
     desc: "PostgreSQL, MySQL, and MongoDB schema design and query optimization.",
     lat: -0.46,
@@ -86,6 +91,7 @@ export const ARCH_LAYERS: ArchLayer[] = [
   {
     id: "devops",
     label: "Cloud / CI/CD",
+    short: "Cloud",
     full: "Docker, AWS/GCP & Cypress",
     desc: "Containerized deployments, CI/CD pipelines, Agile delivery, and E2E testing.",
     lat: 0.08,
@@ -97,12 +103,12 @@ export const ARCH_LAYERS: ArchLayer[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: "taskflow",
-    indexLabel: "Project 01",
+    indexLabel: "01",
     categoryLabel: "Productivity SaaS",
     title: "TaskFlow",
     summary:
       "Project management dashboard combining interactive Kanban task boards with synchronized schedule and calendar views.",
-    modalKicker: "Featured Portfolio 01 · Productivity Dashboard",
+    modalKicker: "01 · Productivity Dashboard",
     modalDescription:
       "Project management dashboard featuring organized task boards and integrated calendar scheduling for clear day-to-day execution.",
     highlights: [
@@ -115,12 +121,12 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "saas-admin",
-    indexLabel: "Project 02",
+    indexLabel: "02",
     categoryLabel: "Analytics & Billing",
     title: "SaaS Admin Dashboard",
     summary:
       "Centralized operations interface covering usage analytics, user & role management, and subscription billing workflows.",
-    modalKicker: "Featured Portfolio 02 · Admin & Operations",
+    modalKicker: "02 · Admin & Operations",
     modalDescription:
       "Operational control interface bringing analytics views, user management, and subscription billing into one cohesive admin workspace.",
     highlights: [
@@ -133,12 +139,12 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "fullstack-saas",
-    indexLabel: "Project 03",
+    indexLabel: "03",
     categoryLabel: "End-to-End Build",
     title: "Full-Stack SaaS Web App",
     summary:
       "Production-structured SaaS application pairing a type-safe Next.js frontend with scalable Python backend APIs and cloud-ready deployment.",
-    modalKicker: "Featured Portfolio 03 · End-to-End Architecture",
+    modalKicker: "03 · End-to-End Architecture",
     modalDescription:
       "Full-stack SaaS web application combining Next.js and TypeScript on the frontend with scalable Python backend APIs.",
     highlights: [
@@ -151,12 +157,12 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "portfolio-site",
-    indexLabel: "Project 04",
+    indexLabel: "04",
     categoryLabel: "Responsive Showcase",
     title: "Modern Personal Portfolio Website",
     summary:
       "High-contrast, responsive portfolio crafted for developers and freelancers to convert visitors into qualified client inquiries.",
-    modalKicker: "Featured Portfolio 04 · Personal Branding",
+    modalKicker: "04 · Personal Branding",
     modalDescription:
       "Responsive, high-contrast personal portfolio template engineered for developers and freelancers to showcase projects and drive client inquiries.",
     highlights: [
@@ -214,7 +220,6 @@ export const SKILLS: SkillItem[] = [
   { name: "AWS / GCP", category: "devops" },
   { name: "CI / CD", category: "devops" },
   { name: "Cypress", category: "devops" },
-  { name: "Detail Oriented", category: "devops" },
 ];
 
 export const SKILL_FILTERS: { id: "all" | SkillCategory; label: string }[] = [

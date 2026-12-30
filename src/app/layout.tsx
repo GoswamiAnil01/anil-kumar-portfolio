@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Anil Kumar — Full Stack Developer | Python, React, Next.js & AI/ML",
   description:
-    "3D interactive developer portfolio of Anil Kumar — Full Stack Developer building scalable web apps with Python, FastAPI, Django, React, Next.js, TypeScript, and AI/ML integrations.",
+    "Developer portfolio of Anil Kumar — Full Stack Developer building scalable web apps with Python, FastAPI, Django, React, Next.js, TypeScript, and AI/ML integrations.",
   openGraph: {
     title: "Anil Kumar — Full Stack Developer | Python, React, Next.js & AI/ML",
     description:

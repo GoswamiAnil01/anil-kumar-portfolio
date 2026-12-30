@@ -168,14 +168,14 @@ export function ProjectsSection() {
             className="text-xs font-medium uppercase tracking-widest"
             style={{ color: "var(--accent-cyan)" }}
           >
-            Featured Portfolio
+            Selected Work
           </div>
           <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Selected builds &amp; dashboards
+            Featured projects
           </h2>
         </div>
         <p className="max-w-md text-xs sm:text-sm text-[var(--muted-foreground)]">
-          Four featured Upwork portfolio projects. Tilt any card for 3D depth or click to inspect architecture, stack, and scope.
+          Web apps, SaaS dashboards, and full-stack builds. Select any project to inspect the architecture and stack.
         </p>
       </Reveal>
 
@@ -228,7 +228,7 @@ export function ProjectsSection() {
                     ))}
                   </div>
                   <div className="flex items-center justify-between border-t border-[var(--border)] pt-3.5 text-xs font-medium">
-                    <span>View case blueprint</span>
+                    <span>View details</span>
                     <span style={{ color: accentVar }} aria-hidden="true">
                       →
                     </span>
@@ -327,7 +327,7 @@ export function ProjectsSection() {
                 rel="noopener noreferrer"
                 className="btn-cyan-lux rounded-xl px-4 py-2 text-xs font-semibold no-underline"
               >
-                Order Similar ({PROFILE.starterPrice}) →
+                Start similar build ({PROFILE.starterPrice}) →
               </a>
             </div>
           </div>
