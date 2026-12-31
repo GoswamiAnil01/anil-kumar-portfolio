@@ -313,7 +313,7 @@ export function ProjectsSection() {
               ))}
             </div>
 
-            <div className="flex justify-end gap-2.5 border-t border-[var(--border)] pt-4">
+            <div className="flex flex-wrap justify-end gap-2.5 border-t border-[var(--border)] pt-4">
               <button
                 type="button"
                 onClick={() => setSelected(null)}
@@ -321,6 +321,16 @@ export function ProjectsSection() {
               >
                 Close
               </button>
+              {selected.repoUrl && (
+                <a
+                  href={selected.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary-lux rounded-xl px-4 py-2 text-xs font-semibold no-underline"
+                >
+                  View Code ↗
+                </a>
+              )}
               <a
                 href={PROFILE.catalogUrl}
                 target="_blank"

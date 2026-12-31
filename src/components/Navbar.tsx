@@ -27,6 +27,11 @@ export function Navbar() {
     const root = document.documentElement;
     const nextLight = !root.classList.contains("light");
     root.classList.toggle("light", nextLight);
+    try {
+      localStorage.setItem("ak-theme", nextLight ? "light" : "dark");
+    } catch {
+      // ignore storage errors in restricted browsing contexts
+    }
     setIsLight(nextLight);
     window.dispatchEvent(new Event("themechange"));
   };
