@@ -22,6 +22,7 @@ export interface ProjectItem {
   highlights: string[];
   tags: string[];
   accent: "cyan" | "amber";
+  repoUrl?: string;
 }
 
 export interface SkillItem {
@@ -118,6 +119,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     tags: ["React / Next.js", "TypeScript", "REST API"],
     accent: "cyan",
+    repoUrl: "https://github.com/GoswamiAnil01/taskflow-board",
   },
   {
     id: "saas-admin",
